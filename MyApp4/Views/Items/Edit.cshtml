@@ -1,0 +1,31 @@
+﻿@model MyApp4.Models.Item;
+@{
+	<h1>Edit page</h1>
+}
+
+
+
+<form asp-action="Edit" method="post">
+	<div>
+		<label>Name</label>
+		<input type="text" class="form-control" asp-for="Name" />
+	</div>
+	<div>
+		<label>Price</label>
+		<input type="number" class="form-control" asp-for="Price" />
+	</div>
+
+
+	<div class="mb-2">
+		<label asp-for="CategoryId">الفئة</label>
+		<select asp-for="CategoryId" asp-items="ViewBag.CategoryList" class="form-control">
+			<option value="">-- اختر الفئة --</option>
+		</select>
+
+	</div>
+
+	<button type="submit" class="btn btn-primary">Submit</button>
+
+
+
+</form>

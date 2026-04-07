@@ -1,0 +1,93 @@
+﻿@using MyApp4.Dtos
+
+@model LoginViewModel;
+
+@{
+
+	ViewData["Title"] = "Login";
+	Layout = "~/Views/Shared/_AccountLayout.cshtml";
+
+}
+<style>
+
+	body {
+		align-items: center;
+	}
+
+	.center-container {
+		display: flex;
+		justify-content: center; /* مركّز أفقي */
+		align-items: center; /* مركّز عمودي */
+		height: 100vh; /* يغطي كامل الشاشة */
+		background: linear-gradient(to bottom,#FF9541,#FFDE90)
+	}
+
+	#register-cont {
+		border-radius: 20px;
+	}
+
+	#login-btn {
+		background-color: #FF7C3E;
+		color: white;
+	}
+
+		#login-btn:hover {
+			background-color: #F75822;
+		}
+
+	
+
+
+</style>
+
+<div class="center-container ">
+	<div id="register-cont" class="container  bg-white w-75 shadow">
+		<div class="row align-items-center">
+			<div class=" mb-4  col-lg-6 ">
+		<h2 id="login-title" class="text-center mb-4">Login</h2>
+		<form asp-action="Login" method="post">
+			@Html.AntiForgeryToken()
+			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+			<div class="mb-3">
+				<label asp-for="Email" class="from-lable"></label>
+				<input asp-for="Email" class="form-control"/>
+				<span asp-validation-for="Email" class="text-danger"></span>
+			</div>
+
+			<div class="mb-3">
+				<label asp-for="Password" class="from-lable"></label>
+				<input asp-for="Password" class="form-control" />
+				<span asp-validation-for="Password" class="text-danger"></span>
+			</div>
+			<div class="float-end">
+				<a asp-controller="Account" asp-action="VerifyEmail" class="text-decoration-none">Forget Password?</a>
+			</div>
+			<div>
+			<label class="form-check-label">
+				<input asp-for="RememberMe" class="form-check-input"/>
+				@Html.DisplayNameFor(a =>a.RememberMe)
+				</label>
+			</div>
+			<input id="login-btn" type="submit" value="Login" class="btn w-50 mt-2 "/>
+			<p class="text-center mt-2">
+				don't have account ? <a asp-controller="Account" asp-action="Register" class=" text-decoration-none">Register</a>
+
+
+			</p>
+		</form>
+	</div>
+			<div class="col-lg-6 d-none d-lg-block"><img src="~/images/download.jpeg" class="w-75 rounded" /></div>
+
+		</div>
+
+	
+	</div>
+</div>
+
+
+				@section Scripts
+				{
+@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial.cshtml");
+	}
+				}

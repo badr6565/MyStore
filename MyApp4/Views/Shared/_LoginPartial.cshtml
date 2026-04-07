@@ -1,0 +1,52 @@
+﻿@using Microsoft.AspNetCore.Identity;
+@inject SignInManager<Users> signInManager;
+
+<style>
+#Login-btn{
+background-color:coral;
+border-radius:10px;
+
+
+}
+
+	#Login-btn:hover {
+		background-color: rgb(150,30,0);
+		border-radius: 10px;
+	}
+</style>
+	<ul class="navbar-nav ms-auto align-items-center">
+	@if (signInManager.IsSignedIn(User))
+	
+	{
+		<li class="nav-item">
+
+			<form asp-controller="Account" asp-action="Logout" method="post" class="d-inline ">
+				@Html.AntiForgeryToken()
+				<button type="submit" class="btn btn-link nav-link  p-0">logout</button>
+
+			</form>
+			
+		</li>
+
+
+
+	}else
+	{
+		
+		<li class="nav-item   " id="Login-btn">
+
+			<a class="nav-link text-dark text-white" asp-controller="Account" asp-action="Login">Login</a>
+		
+		</li>
+	
+			<li>
+				<a class="nav-link text-dark" asp-controller="Account" asp-action="Register">Register  </a>
+
+
+		   </li>
+
+	}
+
+
+
+	</ul>

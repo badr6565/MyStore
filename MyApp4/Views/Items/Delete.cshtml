@@ -1,0 +1,16 @@
+﻿@model MyApp4.Models.Item;
+@{
+	ViewData["title"] = "Delete";
+}
+
+<h3>are you sure to delete this item ??</h3>
+
+<p>@Model.Name</p>
+<p>@Model.Price</p>
+
+
+<form asp-action="Delete" method="post">
+	<input type="hidden" asp-for="Id" />
+	<input type="submit" class="btn btn-danger" value="Delete" />
+
+</form>

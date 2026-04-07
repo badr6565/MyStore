@@ -1,0 +1,94 @@
+﻿@model List<MyApp4.Dtos.ItemListVm>;
+
+@if (TempData["secussesMasaage"] != null)
+{
+	<div class="alert alert-success shadow d-flex">
+		@TempData["secussesMasaage"];
+		<button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button>
+		
+	</div>
+}
+@{<style>
+			#category-bar {
+				background-color: #FFF3E7
+			}
+		</style>
+	<h1 class="text-center mb-5"> we have what you need ! </h1>
+
+
+	var Pricing =(String?) ViewBag.Pricing;
+	var selected = (int?)ViewBag.SelectedCategoryId;
+	var categories = (List<Category>)ViewBag.Categories;
+	
+	
+
+	<nav  class="  navbar rounded-pill  mb-4 navbar-expand-lg ">
+
+		<div id="category-bar" class=" justify-content-center w-50 rounded-pill p-1  container-fluid ">
+
+			<ul  class="gap-3 d-flex navbar-nav gap-1">
+
+				<li class="nav-item">
+					<a id="category1" class="btn text-black  nav-link @(selected == null ? "text-white rounded-pill bg-secondary" : "") text-black rounded" asp-action="Index">All</a>
+				</li>
+
+				@foreach (var c in categories)
+				{
+					<li class="nav-item">
+						<a class="nav-link @(selected == c.Id ? "text-white rounded-pill bg-secondary" : "") text-black rounded "
+						   asp-action="Index"
+						   asp-route-categoryId="@c.Id">
+							@c.Name
+						</a>
+					</li>
+				}
+
+				<li>
+					<a asp-action="Index" asp-route-ToPrice="Cheapest" class="nav-link   text-black rounded @(Pricing == "Cheapest" ? "text-white rounded-pill bg-secondary" : "") ">Cheapest</a>
+				</li>
+
+				@if(User.IsInRole("Admin")){<a class="btn btn-success rounded-pill  " asp-action="Create"> Add Item</a>}
+
+			</ul>
+
+		</div>
+
+	</nav>
+	
+
+
+
+    <div class="container">
+	  <div class="row">
+
+		@foreach (var item in Model)
+		{
+
+			<div class="col-md-4 mb-3 ">
+				<div id="card" class="card p-3  h-100   ">
+						<img src="@item.UrlImage" class="card-img-top w-100 h-100" alt="...">
+					<h5>@item.Name</h5>
+					<p>Price: @item.Price.ToString("C2") </p>
+					<p>Category: @item.CategoryName</p>
+					<a class="btn btn-primary rounded w-50  align-self-end">Buy now!</a>
+						
+
+				</div>
+			</div>		
+			
+		}
+		<div class="d-flex justify-content-end">
+			<a class="btn btn-info text-white" asp-action="Index" asp-route-ToPrice="@(ViewBag.Pricing)" asp-route-CategoryId="@(ViewBag.SelectedCategoryId)" asp-route-page="@(ViewBag.CurrentPage + 1)">
+				More items
+				</a>
+			
+		</div>
+	  </div>
+	</div>
+		
+	
+
+	
+
+
+}

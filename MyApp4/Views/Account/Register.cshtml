@@ -1,0 +1,84 @@
+﻿@using MyApp4.Dtos;
+@model RegisterViewModel;
+@{
+	ViewData["Title"] = "Register";
+
+	Layout = "~/Views/Shared/_AccountLayout.cshtml";
+
+}
+<style>
+	body{
+	align-items:center;
+
+
+	}
+
+	.center-container {
+		display: flex;
+		justify-content: center; /* مركّز أفقي */
+		align-items: center; /* مركّز عمودي */
+		height: 100vh; /* يغطي كامل الشاشة */
+		background: linear-gradient(to bottom,#FF9541,#FFDE90)
+	}
+	#register-cont{
+	border-radius:20px;
+	}
+	#register-btn{
+		background-color: #FF7C3E;
+		color: white;
+	}
+	#register-btn:hover{
+			background-color: #F75822;
+	}
+	
+	
+</style>
+<div  class="center-container ">
+<div id="register-cont" class="container  bg-white w-75 shadow">
+<div class="row align-items-center">
+	<div class="col-lg-6">
+		<h2 class="text-center mb-3 mt-4">Welcome ! Register Now</h2>
+		<form asp-action="Register" method="post">
+			 @Html.AntiForgeryToken()
+			 <div asp-validation-summary="ModelOnly" class=" text-danger"></div>
+			<div class="mb-3">
+				<label asp-for="Name" class="form-label "></label>
+				<input asp-for="Name" class="form-control " />
+				<span asp-validation-for="Name" class="text-danger"></span>
+			</div>
+
+			<div class="mb-3">
+				<label asp-for="Email" class="form-label"></label>
+				<input asp-for="Email" class="form-control" />
+				<span asp-validation-for="Email" class="text-danger"></span>
+			</div>
+
+			<div class="mb-3">
+				<label asp-for="Password" class="form-label"></label>
+				<input asp-for="Password" class="form-control" />
+				<span asp-validation-for="Password" class="text-danger"></span>
+			</div>
+			<div class="mb-3">
+				<label asp-for="ConfirmPassword" class="form-label"></label>
+				<input asp-for="ConfirmPassword" class="form-control" />
+				<span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+			</div>
+			<input id="register-btn"type="submit" value="Register" class="btn   w-50 p-2" />
+			<p class="text-center mt-2">
+				Already have account ? <a asp-controller="Account" asp-action="Login" class="text-decoration-none">Login</a>
+			</p>
+			
+		</form>
+		</div>
+			<div class="col-lg-6 d-lg-block d-none "><img src="~/images/download.jpeg" class="w-75 rounded" /></div>
+		
+	
+	</div>
+</div>
+</div>
+	@section Scripts{
+@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial.cshtml");
+	}
+	}
+

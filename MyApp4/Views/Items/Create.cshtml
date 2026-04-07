@@ -1,0 +1,73 @@
+﻿@model MyApp4.Models.Item;
+
+
+	@if (TempData["secussesMasaage"] != null)
+	{
+		<div class="alert alert-success">
+		
+		</div	@TempData["secussesMasaage"];
+		>
+	}
+
+<div class="col-md-6">
+
+<h2>Create an item </h2>
+
+<form class="" asp-action="Create" method="post" enctype="multipart/form-data">
+	
+	<label>Name</label>
+	<div class="input-group mb-2">
+		<span class="input-group-text"
+	
+			><i class="bi bi-chat-right-dots-fill"></i></span>
+		<input type="text" class="form-control" asp-for="Name" />
+		<span class=" input-group-text">
+ 	<i class="bi bi-question-circle  fs-5"
+	   data-bs-toggle="tooltip"
+	   data-bs-placement="top"
+	   title="name of the item">
+	</i>
+	</span>
+
+  </div>
+  <label>Price</label>
+   
+	<div class="input-group mb-2">
+		
+		
+		<span class="input-group-text">
+			<i class="bi bi-tag-fill"></i>
+		</span>
+		<input type="number" class="form-control" asp-for="Price" />
+	</div>
+
+
+
+
+	
+
+		<label asp-for="CategoryId">Category</label>
+		
+		<div class="input-group mb-2">
+			<span class="input-group-text"><i class="bi bi-box-fill"></i></span>
+		<select asp-for="CategoryId" asp-items="ViewBag.CategoryList" class="form-control">
+			<option value="">--choose category--</option>
+		</select>
+		
+	
+</div>
+
+<label>Images</label>
+<div>
+	
+	<input type="file" name="Images" multiple  />
+</div>
+
+
+
+	<button type="submit" class="btn btn-primary">Submit</button>
+
+
+
+</form>
+</div>
